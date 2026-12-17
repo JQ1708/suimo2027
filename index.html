@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>愛的傳家寶｜2027 歲末祝福感恩會</title>
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:title" content="愛的傳家寶｜2027 歲末祝福感恩會">
+  <meta property="og:description" content="1 月 10 日（星期日）慈濟巴生支會。點開，看看我們這一年。">
+  <meta property="og:image" content="https://jq1708.github.io/suimo2027/assets/og.jpg">
+  <meta property="og:url" content="https://jq1708.github.io/suimo2027/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&amp;display=swap" media="print" onload="this.media='all'">
+  <style>
+    :root { color-scheme: dark; --night:#05070d; --ivory:#f3ead8; --gold:#e3c696; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body {
+      margin:0; background:var(--night); color:var(--ivory); text-align:center;
+      font-family:"Noto Serif TC", "Songti TC", "PMingLiU", serif;
+    }
+    button, a { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; }
+    button { padding:0; background:none; border:0; }
+    a { text-decoration:none; }
+    :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    .screen { position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh; }
+    #start {
+      z-index:2; background:var(--night); transition:opacity .6s;
+      -webkit-tap-highlight-color:transparent;
+    }
+    #start.leaving { opacity:0; pointer-events:none; }
+    #start img {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width:min(80vw, 46vh, 350px); width:min(80vw, 46dvh, 350px);
+      animation:breathe 4s ease-in-out infinite;
+    }
+    @keyframes breathe { 0%,100% { filter:brightness(.94) } 50% { filter:brightness(1.06) } }
+    .prompt {
+      position:absolute; left:0; right:0; top:calc(50% + min(35vw, 20vh, 153px));
+      top:calc(50% + min(35vw, 20dvh, 153px));
+      font-size:22px; line-height:1.5; letter-spacing:.14em; text-indent:.14em;
+    }
+    .prompt small { display:block; margin-top:6px; font-size:14px; letter-spacing:.04em; opacity:.6; }
+    #film { object-fit:cover; background:black; }
+    #skip {
+      position:fixed; top:calc(6px + env(safe-area-inset-top));
+      right:calc(4px + env(safe-area-inset-right)); padding:15px 18px;
+      font-size:16px; color:rgba(255,250,236,.68); text-shadow:0 1px 5px #000;
+    }
+    #loading {
+      position:fixed; left:50%; top:50%; width:32px; height:32px; margin:-16px;
+      border:1.5px solid #f3ead838; border-top-color:var(--ivory); border-radius:50%;
+      animation:spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg) } }
+    main {
+      display:flex; min-height:100vh; min-height:100dvh; animation:appear 1.2s ease-out;
+      padding:calc(28px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+              calc(10px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    }
+    @keyframes appear { from { opacity:0 } to { opacity:1 } }
+    article { width:100%; max-width:520px; margin:auto; }
+    header { line-height:1.55; font-size:16px; }
+    .event, dt { color:var(--gold); letter-spacing:.05em; }
+    .event { display:flex; align-items:center; justify-content:center; gap:12px; font-size:17px; }
+    .event::before, .event::after { content:""; width:28px; height:1px; background:#e3c69670; }
+    h1 { margin:12px 0 0; font-size:clamp(36px,10vw,48px); font-weight:600; letter-spacing:.12em; text-indent:.12em; line-height:1.4; }
+    .title-en { font-size:22px; letter-spacing:.035em; }
+    dl { margin:20px 0; font-size:18px; line-height:1.6; }
+    dl div { border-top:1px solid #e3c69638; padding:12px 0; }
+    dl div:last-child { padding-bottom:0; }
+    dd { margin:3px 0 0; text-wrap:balance; }
+    dd span { display:block; }
+    .sessions { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 0; }
+    .sessions span { flex:1 0 145px; white-space:nowrap; }
+    .sessions span + span { border-left:1px solid #e3c69670; }
+    .address { margin-top:4px; color:#ded9ce; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .actions a {
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      min-height:64px; padding:7px 2px; border:1px solid #e3c69699; border-radius:12px;
+      font-size:18px; line-height:1.45;
+    }
+    .actions .register { grid-column:1/-1; min-height:58px; background:#1d3f8f; border:0; color:white; font-size:20px; font-weight:600; }
+    .actions a:active { opacity:.8; }
+    #regbar {
+      position:fixed; z-index:3; left:max(18px, env(safe-area-inset-left)); right:max(18px, env(safe-area-inset-right));
+      bottom:calc(12px + env(safe-area-inset-bottom)); display:flex; align-items:center; justify-content:center;
+      min-height:56px; border-radius:12px; background:#1d3f8f; color:white; font-size:20px; font-weight:600;
+      box-shadow:0 -10px 24px 10px var(--night); transition:opacity .3s;
+    }
+    #regbar.off { opacity:0; pointer-events:none; }
+    #replay { margin-top:6px; padding:12px 22px; min-height:48px; color:#c6bdac; font-size:16px; }
+    @media (max-height:320px) {
+      #start img { top:40%; }
+      .prompt { top:60%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #start img, main { animation:none; }
+      #start { transition:none; }
+    }
+  </style>
+</head>
+<body>
+  <video id="film" class="screen" playsinline webkit-playsinline preload="auto"
+         poster="assets/film_poster.jpg" src="assets/film.mp4" aria-label="愛的傳家寶"></video>
+  <div id="loading" role="status" aria-label="載入中 Loading" hidden></div>
+  <button id="skip" hidden>略過 ›</button>
+  <button id="start" class="screen">
+    <img src="assets/lamp.png" width="600" style="height:auto" alt="">
+    <span class="prompt">輕觸燈火<small>請開聲音 · <span lang="en">Sound on</span></small></span>
+  </button>
+  <main hidden>
+    <article>
+      <header>
+        <div class="event">2027 歲末祝福感恩會</div>
+        <div lang="en">Year-End Blessing Ceremony</div>
+        <h1 tabindex="-1">愛的傳家寶</h1>
+        <div class="title-en" lang="en">A Legacy of Love</div>
+      </header>
+      <dl>
+        <div>
+          <dt>日期 Date</dt>
+          <dd>2027 年 1 月 10 日（星期日）<span lang="en">Sunday, 10 Jan 2027</span></dd>
+        </div>
+        <div>
+          <dt>場次 Sessions</dt>
+          <dd class="sessions"><span>上午 10:00 – 11:30</span><span>下午 2:30 – 4:00</span></dd>
+        </div>
+        <div>
+          <dt>地點 Venue</dt>
+          <dd>慈濟巴生支會 <span lang="en">Tzu Chi Klang Branch</span>
+            <span class="address" lang="en">3rd Floor, Wisma Teng Chin, Persiaran Tengku Ampuan Rahimah, 41200 Klang</span>
+          </dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <a class="register" href="https://forms.gle/LcUTffawwfXn32qB7" target="_blank" rel="noopener">立即報名 Register</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=3rd%20Floor%2C%20Wisma%20Teng%20Chin%2C%20Persiaran%20Tengku%20Ampuan%20Rahimah%2C%2041200%20Klang" target="_blank" rel="noopener">導航 Map</a>
+        <a href="tel:+60333820066">致電 Call<span>03-3382 0066</span></a>
+      </div>
+      <a id="regbar" class="off" href="https://forms.gle/LcUTffawwfXn32qB7" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">立即報名 Register</a>
+      <button id="replay">↻ 再看一次</button>
+    </article>
+  </main>
+  <script>
+    const start = document.querySelector('#start');
+    const film = document.querySelector('#film');
+    const loading = document.querySelector('#loading');
+    const skip = document.querySelector('#skip');
+    const invitation = document.querySelector('main');
+    const replay = document.querySelector('#replay');
+    let active = false;
+    let attempt = 0;
+    let slowTimer;
+
+    function waiting() {
+      if (!active) return;
+      loading.hidden = false;
+      // Let visitors reach the invitation even if playback never starts.
+      if (!slowTimer) slowTimer = setTimeout(() => { skip.hidden = false; }, 8000);
+    }
+
+    function ready() {
+      loading.hidden = true;
+      clearTimeout(slowTimer);
+      slowTimer = null;
+    }
+
+    const regbar = document.getElementById('regbar');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { regbar.classList.toggle('off', e.isIntersecting); })
+        .observe(document.querySelector('.actions .register'));
+    }
+    function finish() {
+      if (!active) return;
+      active = false;
+      ready();
+      film.pause();
+      film.hidden = skip.hidden = true;
+      invitation.hidden = false;
+      window.scrollTo(0, 0);
+      invitation.querySelector('h1').focus({preventScroll:true});
+    }
+
+    function playFilm() {
+      if (active) return;
+      active = true;
+      const id = ++attempt;
+      window.scrollTo(0, 0);
+      invitation.hidden = true;
+      film.hidden = false;
+      if (film.error) film.load();
+      film.currentTime = 0;
+      film.muted = false;
+      waiting();
+      // Keep the first play call inside the tap handler.
+      const playback = film.play();
+      if (playback) playback.catch(error => {
+        if (!active || id !== attempt) return;
+        if (error.name !== 'NotAllowedError') return finish();
+        film.muted = true;
+        film.play().catch(() => { if (id === attempt) finish(); });
+      });
+    }
+
+    start.addEventListener('click', () => {
+      start.classList.add('leaving');
+      start.disabled = true;
+      playFilm();
+      setTimeout(() => { start.hidden = true; }, 600);
+    }, {once:true});
+    film.addEventListener('playing', ready);
+    film.addEventListener('waiting', waiting);
+    film.addEventListener('timeupdate', () => {
+      if (active && film.currentTime >= 3) skip.hidden = false;
+    });
+    film.addEventListener('ended', finish);
+    film.addEventListener('error', finish);
+    skip.addEventListener('click', finish);
+    replay.addEventListener('click', playFilm);
+  </script>
+</body>
+</html>
