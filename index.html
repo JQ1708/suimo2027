@@ -10,14 +10,15 @@
   <meta property="og:image" content="https://jq1708.github.io/suimo2027/assets/og.jpg">
   <meta property="og:url" content="https://jq1708.github.io/suimo2027/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&amp;family=LXGW+WenKai+TC:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
   <style>
     :root { color-scheme: dark; --night:#05070d; --ivory:#f3ead8; --gold:#e3c696; }
     * { box-sizing:border-box; }
     [hidden] { display:none !important; }
     body {
       margin:0; background:var(--night); color:var(--ivory); text-align:center;
-      font-family:"Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      font-family:"Noto Serif", Georgia, "LXGW WenKai TC", "BiauKai", "Kaiti TC", "DFKai-SB", serif;
+      font-variant-numeric:lining-nums;
     }
     button, a { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; }
     button { padding:0; background:none; border:0; }
@@ -40,6 +41,12 @@
       top:calc(50% + min(35vw, 20dvh, 153px));
       font-size:22px; line-height:1.5; letter-spacing:.14em; text-indent:.14em;
     }
+    .ask {
+      position:absolute; left:0; right:0; bottom:calc(50% + min(37vw, 21vh, 160px));
+      bottom:calc(50% + min(37vw, 21dvh, 160px));
+      font-size:27px; line-height:1.4; letter-spacing:.08em; text-indent:.08em; color:var(--ivory);
+    }
+    .ask small { display:block; margin-top:4px; font-size:16px; letter-spacing:.04em; opacity:.62; }
     .prompt small { display:block; margin-top:6px; font-size:14px; letter-spacing:.04em; opacity:.6; }
     #film { object-fit:cover; background:black; }
     #skip {
@@ -108,6 +115,7 @@
   <button id="skip" hidden>略過 ›</button>
   <button id="start" class="screen">
     <img src="assets/lamp.png" width="600" style="height:auto" alt="">
+    <span class="ask">2026 年，你過得怎樣？<small lang="en">How was your 2026?</small></span>
     <span class="prompt">輕觸燈火<small>請開聲音 · <span lang="en">Sound on</span></small></span>
   </button>
   <main hidden>
