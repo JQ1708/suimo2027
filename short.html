@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>爱的传家宝｜2027 岁末祝福感恩会</title>
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:title" content="爱的传家宝｜2027 岁末祝福感恩会">
+  <meta property="og:description" content="1 月 10 日（星期日）慈济巴生支会。点开，看看我们这一年。">
+  <meta property="og:image" content="https://jq1708.github.io/suimo2027/assets/og.jpg">
+  <meta property="og:url" content="https://jq1708.github.io/suimo2027/short.html">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&amp;family=LXGW+WenKai+TC:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
+  <style>
+    :root { color-scheme: dark; --night:#05070d; --ivory:#f3ead8; --gold:#e3c696; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body {
+      margin:0; background:var(--night); color:var(--ivory); text-align:center;
+      font-family:"Noto Serif", Georgia, "LXGW WenKai TC", "Kaiti SC", "STKaiti", "KaiTi", serif;
+      font-variant-numeric:lining-nums;
+    }
+    button, a { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; }
+    button { padding:0; background:none; border:0; }
+    a { text-decoration:none; }
+    :focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    .screen { position:fixed; top:0; left:0; width:100vw; height:100vh; height:100dvh; }
+    #start {
+      z-index:2; background:var(--night); transition:opacity .6s;
+      -webkit-tap-highlight-color:transparent;
+    }
+    #start.leaving { opacity:0; pointer-events:none; }
+    .door {
+      position:absolute; inset:0; display:grid; place-items:center;
+      transition:opacity .6s;
+    }
+    .door > span {
+      font-size:22px; line-height:1.5; letter-spacing:.14em; text-indent:.14em;
+      animation:pulse 3s ease-in-out infinite;
+    }
+    .door small { display:block; margin-top:6px; font-size:14px; letter-spacing:.04em; opacity:.6; }
+    @keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:.55 } }
+    #start.open .door { opacity:0; visibility:hidden; transition:opacity .6s, visibility 0s .6s; }
+    #start img {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width:min(80vw, 46vh, 350px); width:min(80vw, 46dvh, 350px);
+      opacity:0;
+    }
+    #start.lighting img { animation:light 2.8s ease-out forwards; }
+    @keyframes light {
+      from { opacity:0; filter:brightness(.3); transform:translate(-50%,-50%) scale(.96) }
+      to { opacity:1; filter:brightness(1); transform:translate(-50%,-50%) scale(1) }
+    }
+    #start.ready img { opacity:1; animation:breathe 4s ease-in-out infinite -1s; }
+    @keyframes breathe { 0%,100% { filter:brightness(.94) } 50% { filter:brightness(1.06) } }
+    .prompt {
+      opacity:0; transition:opacity 1s;
+      position:absolute; left:0; right:0; top:calc(50% + min(35vw, 20vh, 153px));
+      top:calc(50% + min(35vw, 20dvh, 153px));
+      font-size:22px; line-height:1.5; letter-spacing:.14em; text-indent:.14em;
+    }
+    .ready .prompt { opacity:1; }
+    .ask {
+      position:absolute; left:0; right:0; bottom:calc(50% + min(37vw, 21vh, 160px));
+      bottom:calc(50% + min(37vw, 21dvh, 160px));
+      font-size:27px; line-height:1.4; letter-spacing:.08em; text-indent:.08em; color:var(--ivory);
+    }
+    .ask small { display:block; margin-top:4px; font-size:16px; letter-spacing:.04em; opacity:0; transition:opacity 1s; }
+    .english .ask small { opacity:.62; }
+    .typed { white-space:pre-wrap; }
+    .remaining { visibility:hidden; }
+    .typing .typed::after {
+      content:""; position:absolute; margin-top:.2em; height:1em;
+      width:1px; background:var(--ivory); animation:blink 1s ease-in-out infinite;
+      transition:opacity .4s;
+    }
+    @keyframes blink { 0%,100% { background-color:var(--ivory) } 50% { background-color:transparent } }
+    .done .typed::after { opacity:0; }
+    #film { object-fit:cover; background:black; }
+    #skip {
+      position:fixed; top:calc(6px + env(safe-area-inset-top));
+      right:calc(4px + env(safe-area-inset-right)); padding:15px 18px;
+      font-size:16px; color:rgba(255,250,236,.68); text-shadow:0 1px 5px #000;
+    }
+    #loading {
+      position:fixed; left:50%; top:50%; width:32px; height:32px; margin:-16px;
+      border:1.5px solid #f3ead838; border-top-color:var(--ivory); border-radius:50%;
+      animation:spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg) } }
+    main {
+      display:flex; min-height:100vh; min-height:100dvh; animation:appear 1.2s ease-out;
+      padding:calc(28px + env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+              calc(10px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    }
+    @keyframes appear { from { opacity:0 } to { opacity:1 } }
+    article { width:100%; max-width:520px; margin:auto; }
+    header { line-height:1.55; font-size:16px; }
+    .event, dt { color:var(--gold); letter-spacing:.05em; }
+    .event { display:flex; align-items:center; justify-content:center; gap:12px; font-size:17px; }
+    .event::before, .event::after { content:""; width:28px; height:1px; background:#e3c69670; }
+    h1 { margin:12px 0 0; font-size:clamp(36px,10vw,48px); font-weight:600; letter-spacing:.12em; text-indent:.12em; line-height:1.4; }
+    .title-en { font-size:22px; letter-spacing:.035em; }
+    dl { margin:20px 0; font-size:18px; line-height:1.6; }
+    dl div { border-top:1px solid #e3c69638; padding:12px 0; }
+    dl div:last-child { padding-bottom:0; }
+    dd { margin:3px 0 0; text-wrap:balance; }
+    dd span { display:block; }
+    .sessions { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 0; }
+    .sessions span { flex:1 0 145px; white-space:nowrap; }
+    .sessions span + span { border-left:1px solid #e3c69670; }
+    .address { margin-top:4px; color:#ded9ce; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .actions a {
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      min-height:64px; padding:7px 2px; border:1px solid #e3c69699; border-radius:12px;
+      font-size:18px; line-height:1.45;
+    }
+    .actions .register { grid-column:1/-1; min-height:58px; background:#1d3f8f; border:0; color:white; font-size:20px; font-weight:600; }
+    .actions a:active { opacity:.8; }
+    #regbar {
+      position:fixed; z-index:3; left:max(18px, env(safe-area-inset-left)); right:max(18px, env(safe-area-inset-right));
+      bottom:calc(12px + env(safe-area-inset-bottom)); display:flex; align-items:center; justify-content:center;
+      min-height:56px; border-radius:12px; background:#1d3f8f; color:white; font-size:20px; font-weight:600;
+      box-shadow:0 -10px 24px 10px var(--night); transition:opacity .3s;
+    }
+    #regbar.off { opacity:0; pointer-events:none; }
+    #replay { margin-top:6px; padding:12px 22px; min-height:48px; color:#c6bdac; font-size:16px; }
+    @media (max-height:320px) {
+      #start img { top:40%; }
+      .prompt { top:60%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .door > span, #start.ready img, main { animation:none; }
+      #start { transition:none; }
+    }
+    #start.reduced .door { transition:none; }
+    #start.reduced .ask, #start.reduced .prompt, #start.reduced img { animation:appear .6s ease-out forwards; }
+    #start.reduced .ask small { opacity:.62; transition:none; }
+  </style>
+</head>
+<body>
+  <video id="film" class="screen" playsinline webkit-playsinline preload="auto"
+         poster="assets/film_poster.jpg" src="assets/film_short.mp4" aria-label="爱的传家宝"></video>
+  <div id="loading" role="status" aria-label="载入中 Loading" hidden></div>
+  <button id="skip" hidden>略过 ›</button>
+  <audio id="keys" preload="auto" src="assets/typing.mp3"></audio>
+  <button id="start" class="screen" aria-label="轻触开始，请开声音 · Sound on">
+    <span class="door"><span>轻触开始<small>请开声音 · <span lang="en">Sound on</span></small></span></span>
+    <img src="assets/lamp.png" width="600" style="height:auto" alt="">
+    <span class="ask"><span class="typed"></span><span class="remaining">2026 年，你过得怎样？</span><small lang="en">How was your 2026?</small></span>
+    <span class="prompt">轻触灯火</span>
+  </button>
+  <main hidden>
+    <article>
+      <header>
+        <div class="event">2027 岁末祝福感恩会</div>
+        <div lang="en">Year-End Blessing Ceremony</div>
+        <h1 tabindex="-1">爱的传家宝</h1>
+        <div class="title-en" lang="en">A Legacy of Love</div>
+      </header>
+      <dl>
+        <div>
+          <dt>日期 Date</dt>
+          <dd>2027 年 1 月 10 日（星期日）<span lang="en">Sunday, 10 Jan 2027</span></dd>
+        </div>
+        <div>
+          <dt>场次 Sessions</dt>
+          <dd class="sessions"><span>上午 10:00 – 11:30</span><span>下午 2:30 – 4:00</span></dd>
+        </div>
+        <div>
+          <dt>地点 Venue</dt>
+          <dd>慈济巴生支会 <span lang="en">Tzu Chi Klang Branch</span>
+            <span class="address" lang="en">3rd Floor, Wisma Teng Chin, Persiaran Tengku Ampuan Rahimah, 41200 Klang</span>
+          </dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <a class="register" href="https://forms.gle/LcUTffawwfXn32qB7" target="_blank" rel="noopener">立即报名 Register</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=3rd%20Floor%2C%20Wisma%20Teng%20Chin%2C%20Persiaran%20Tengku%20Ampuan%20Rahimah%2C%2041200%20Klang" target="_blank" rel="noopener">导航 Map</a>
+        <a href="tel:+60333820066">致电 Call<span>03-3382 0066</span></a>
+      </div>
+      <a id="regbar" class="off" href="https://forms.gle/LcUTffawwfXn32qB7" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">立即报名 Register</a>
+      <button id="replay">↻ 再看一次</button>
+    </article>
+  </main>
+  <script>
+    const start = document.querySelector('#start');
+    const film = document.querySelector('#film');
+    const loading = document.querySelector('#loading');
+    const skip = document.querySelector('#skip');
+    const invitation = document.querySelector('main');
+    const replay = document.querySelector('#replay');
+    let active = false;
+    let attempt = 0;
+    let slowTimer;
+
+    function waiting() {
+      if (!active) return;
+      loading.hidden = false;
+      // Let visitors reach the invitation even if playback never starts.
+      if (!slowTimer) slowTimer = setTimeout(() => { skip.hidden = false; }, 8000);
+    }
+
+    function ready() {
+      loading.hidden = true;
+      clearTimeout(slowTimer);
+      slowTimer = null;
+    }
+
+    const regbar = document.getElementById('regbar');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { regbar.classList.toggle('off', e.isIntersecting); })
+        .observe(document.querySelector('.actions .register'));
+    }
+    function finish() {
+      if (!active) return;
+      active = false;
+      ready();
+      film.pause();
+      film.hidden = skip.hidden = true;
+      invitation.hidden = false;
+      window.scrollTo(0, 0);
+      invitation.querySelector('h1').focus({preventScroll:true});
+    }
+
+    function playFilm() {
+      if (active) return;
+      active = true;
+      const id = ++attempt;
+      window.scrollTo(0, 0);
+      invitation.hidden = true;
+      film.hidden = false;
+      if (film.error) film.load();
+      film.currentTime = 0;
+      film.muted = false;
+      waiting();
+      // Keep the first play call inside the tap handler.
+      const playback = film.play();
+      if (playback) playback.catch(error => {
+        if (!active || id !== attempt) return;
+        if (error.name !== 'NotAllowedError') return finish();
+        film.muted = true;
+        film.play().catch(() => { if (id === attempt) finish(); });
+      });
+    }
+
+    // Milliseconds from the opening tap, including the silence in typing.mp3.
+    const keyTimes = [1400, 1557, 1732, 1876, 2067, 2231, 2414, 2814, 3011, 3164, 3342, 3506, 3712];
+    const keys = document.querySelector('#keys');
+    const typed = start.querySelector('.typed');
+    const remaining = start.querySelector('.remaining');
+    const question = remaining.textContent;
+    const lamp = start.querySelector('img');
+
+    function openDoor() {
+      start.classList.add('open');
+      start.setAttribute('aria-label', question + ' How was your 2026?');
+      film.load();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        typed.textContent = question;
+        remaining.textContent = '';
+        start.classList.add('reduced');
+        return;
+      }
+
+      const began = performance.now();
+      let silent = false;
+      function silence() {
+        silent = true;
+        keys.pause();
+      }
+      try {
+        const sound = keys.play();
+        if (sound) sound.catch(silence);
+      } catch { silence(); }
+
+      let count = 0;
+      let lag = 0;
+      function type() {
+        const elapsed = performance.now() - began;
+        const audioTime = keys.currentTime * 1000;
+        // Allow startup latency, then keep the same cadence if playback stalls.
+        if (!silent) {
+          if (keys.error || elapsed - audioTime > (count ? lag + 80 : 250)) silence();
+          else if (!count && audioTime >= keyTimes[0]) lag = elapsed - audioTime;
+        }
+        const now = silent ? elapsed - lag : audioTime;
+        while (count < keyTimes.length && now >= keyTimes[count]) {
+          count++;
+          typed.textContent = question.slice(0, count);
+          remaining.textContent = question.slice(count);
+          start.classList.add('typing');
+        }
+        if (count < keyTimes.length) return requestAnimationFrame(type);
+        setTimeout(() => start.classList.add('english'), 600);
+        setTimeout(() => start.classList.add('done'), 1200);
+        setTimeout(() => start.classList.add('lighting'), 2000);
+      }
+      requestAnimationFrame(type);
+    }
+
+    lamp.addEventListener('animationend', () => {
+      start.classList.add('ready');
+      start.setAttribute('aria-label', question + ' How was your 2026? 轻触灯火');
+    }, {once:true});
+    start.addEventListener('click', () => {
+      if (!start.classList.contains('open')) return openDoor();
+      if (!start.classList.contains('ready') || start.disabled) return;
+      start.classList.add('leaving');
+      start.disabled = true;
+      playFilm();
+      setTimeout(() => { start.hidden = true; }, 600);
+    });
+    film.addEventListener('playing', ready);
+    film.addEventListener('waiting', waiting);
+    film.addEventListener('timeupdate', () => {
+      if (active && film.currentTime >= 3) skip.hidden = false;
+    });
+    film.addEventListener('ended', finish);
+    film.addEventListener('error', finish);
+    skip.addEventListener('click', finish);
+    replay.addEventListener('click', playFilm);
+  </script>
+</body>
+</html>
