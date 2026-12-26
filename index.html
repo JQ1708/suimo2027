@@ -159,9 +159,16 @@
     #start.reduced .door { transition:none; }
     #start.reduced .ask, #start.reduced .prompt, #start.reduced img { animation:appear .6s ease-out forwards; }
     #start.reduced .ask small { opacity:.62; transition:none; }
+    #language {
+      position:absolute; z-index:3; top:env(safe-area-inset-top, 0px); right:calc(6px + env(safe-area-inset-right, 0px));
+      display:grid; place-items:center; min-width:44px; min-height:44px; padding:0 10px;
+      font-size:16px; color:var(--gold); text-decoration:underline; text-underline-offset:4px;
+    }
+    main { padding-top:calc(52px + env(safe-area-inset-top)); }
   </style>
 </head>
 <body>
+  <a id="language" lang="en" hreflang="en" href="en.html">English</a>
   <video id="film" class="screen" playsinline webkit-playsinline preload="auto"
          poster="assets/film_poster.jpg" src="assets/film_lamps.mp4" aria-label="爱的传家宝"></video>
   <div id="loading" role="status" aria-label="载入中 Loading" hidden></div>
@@ -216,7 +223,7 @@
       </section>
       <section id="heiqu">
         <h2>节目亮点：黑区变亮区</h2>
-        <div class="en" lang="en">From a dark zone into a zone of light</div>
+        <div class="en" lang="en">From Darkness to Light</div>
         <p>故事发生在马来西亚沙巴的斗湖。那里有一群没有身份证的孩子，住在海上的高脚屋，没有办法上学。外面的人把那一带叫作“黑区”，不敢走近。</p>
         <p>慈济志工走了进去，先义诊、送物资，后来为孩子办起学校。这段经藏演绎，讲的就是黑区怎样一步一步亮起来。</p>
         <iframe id="heiqu-video" src="https://www.youtube-nocookie.com/embed/hLJcc5rCEgE?start=8340&amp;end=8678&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1" title="黑区变亮区 经藏演绎片段（大爱电视）" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -266,6 +273,7 @@
     function finish() {
       if (!active) return;
       active = false;
+      document.querySelector('#language').hidden = false;
       ready();
       film.pause();
       film.hidden = skip.hidden = true;
@@ -278,6 +286,7 @@
     function playFilm() {
       if (active) return;
       active = true;
+      document.querySelector('#language').hidden = true;
       const id = ++attempt;
       window.scrollTo(0, 0);
       invitation.hidden = true;
